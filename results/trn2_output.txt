@@ -1,0 +1,67 @@
+$ NEURON_RT_VISIBLE_CORES=40-47 torchrun --nproc_per_node=8 run.py   # devices 10 and 11, linked
+rank 0 cores 40
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 0: all correct
+rank 1 cores 41
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 1: all correct
+rank 2 cores 42
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 2: all correct
+rank 3 cores 43
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 3: all correct
+rank 4 cores 44
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 4: all correct
+rank 5 cores 45
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 5: all correct
+rank 6 cores 46
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 6: all correct
+rank 7 cores 47
+  torch.float32  all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather ok [1, 2, 3, 4, 5, 6, 7, 8]
+  RESULT rank 7: all correct
+
+$ NEURON_RT_VISIBLE_CORES=44-51 torchrun --nproc_per_node=8 run.py   # devices 11 and 12, not linked
+rank 0 cores 44
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  RESULT rank 0: BUG REPRODUCED
+rank 1 cores 45
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  RESULT rank 1: BUG REPRODUCED
+rank 2 cores 46
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  RESULT rank 2: BUG REPRODUCED
+rank 3 cores 47
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [1, 2, 3, 4, 0, 0, 0, 0]
+  RESULT rank 3: BUG REPRODUCED
+rank 4 cores 48
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [36, 36, 0, 0, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [154618822692, 0, 4656722015785320448, 4674736414298996736, 5, 6, 7, 8]
+  RESULT rank 4: BUG REPRODUCED
+rank 5 cores 49
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [36, 36, 0, 0, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [154618822692, 0, 4656722015785320448, 4674736414298996736, 5, 6, 7, 8]
+  RESULT rank 5: BUG REPRODUCED
+rank 6 cores 50
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [36, 36, 0, 0, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [154618822692, 0, 4656722015785320448, 4674736414298996736, 5, 6, 7, 8]
+  RESULT rank 6: BUG REPRODUCED
+rank 7 cores 51
+  torch.float32  all_reduce ok | broadcast ok | all_gather WRONG [36, 36, 0, 0, 5, 6, 7, 8]
+  torch.int64    all_reduce ok | broadcast ok | all_gather WRONG [154618822692, 0, 4656722015785320448, 4674736414298996736, 5, 6, 7, 8]
+  RESULT rank 7: BUG REPRODUCED
